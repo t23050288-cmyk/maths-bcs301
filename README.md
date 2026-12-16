@@ -20,7 +20,11 @@ Every numerical answer in these files was computed and checked before writing, n
 |---|---|---|
 | [Module1-Probability-Distributions.md](Module1-Probability-Distributions.md) | 1 | Complete |
 | [Module2-Joint-Probability-Markov.md](Module2-Joint-Probability-Markov.md) | 2 | Complete |
-| Module3, Module4, Module5 | 3 to 5 | In progress |
+| [Module3-Sampling-Inference.md](Module3-Sampling-Inference.md) | 3 | Complete |
+| [Module4-Testing-of-Hypothesis.md](Module4-Testing-of-Hypothesis.md) | 4 | Complete |
+| [Module5-ANOVA.md](Module5-ANOVA.md) | 5 | Complete |
+
+Every numerical in Modules 3, 4 and 5 was recomputed independently (z values, t values, chi square, F ratios, ANOVA sums of squares) before being written.
 
 ## Question papers used
 
