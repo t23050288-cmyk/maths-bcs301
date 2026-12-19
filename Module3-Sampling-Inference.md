@@ -231,3 +231,106 @@ Z = (0.05 - 0.035) / 0.024 = **0.625**
 - Large sample means n >= 30, and then z is used.
 - Two tailed critical values: 1.96 at 5 percent, 2.58 at 1 percent. One tailed: 1.645 and 2.33.
 - Always state H0, H1, the test statistic, the critical value, then the conclusion in words.
+
+---
+
+# Module 3 questions from the two scanned papers
+
+## 9. June 2024 Q.5 b: is the die unbiased? (even number, 99 percent)
+
+181 even numbers in 324 throws. H0: p = 1/2 (unbiased). H1: p is not 1/2. Two tailed at 1 percent, critical value 2.58.
+
+p-hat = 181/324 = 0.5586.
+SE = sqrt(p0 q0 / n) = sqrt(0.25/324) = 0.02778.
+z = (0.5586 - 0.5)/0.02778 = **2.11**.
+
+|z| = 2.11 < 2.58, so we **accept H0 at 1 percent**: it is reasonable to think the die is unbiased at this level.
+
+**Compare with Dec 2023 Q.5 b**, which is the same data at 5 percent: there |z| = 2.11 > 1.96 and we reject. The lesson to write is that the same data can reject at 5 percent and accept at 1 percent, because the critical value is stricter.
+
+## 10. June 2024 Q.5 c: did tea consumption decrease after the excise duty?
+
+Before: 800 of 1000 = 0.80. After: 800 of 1200 = 0.6667. One tailed test at 1 percent, critical value 2.33.
+
+Pooled proportion p = (800 + 800)/(1000 + 1200) = 1600/2200 = 0.7273.
+SE = sqrt[p(1-p)(1/n1 + 1/n2)] = sqrt[0.7273(0.2727)(1/1000 + 1/1200)] = sqrt(0.19835 x 0.0018333) = 0.01907.
+z = (0.80 - 0.6667)/0.01907 = **6.99**.
+
+6.99 > 2.33, so we **reject H0**. There is a **significant decrease** in tea consumption after the increase in duty.
+
+## 11. June 2024 Q.6 a: coin tossed 1000 times, 540 heads
+
+H0: p = 0.5. p-hat = 0.54, SE = sqrt(0.25/1000) = 0.01581, z = (0.54 - 0.5)/0.01581 = **2.53**.
+
+At 5 percent (1.96): 2.53 > 1.96, so **reject H0**, the coin is not unbiased.
+At 1 percent (2.58): 2.53 < 2.58, so **accept H0**.
+
+State the level you are asked for. This question appears in Dec 2023 Q.6 b and in this paper.
+
+## 12. June 2024 Q.6 c: two samples of workers' wages
+
+Company 1: n1 = 1000, mean 50, sd 15. Company 2: n2 = 1500, mean 45, sd 20. Test at 95 percent, critical 1.96.
+
+SE = sqrt(s1^2/n1 + s2^2/n2) = sqrt(225/1000 + 400/1500) = sqrt(0.225 + 0.2667) = sqrt(0.4917) = 0.7012.
+z = (50 - 45)/0.7012 = **7.13**.
+
+7.13 > 1.96, so **the mean wage differs significantly** between the two companies.
+
+## 13. Dec 2024 Q.5 a: five definitions
+
+**(i) Null hypothesis (H0):** the statement that there is no difference or no effect, for example "the coin is unbiased, p = 0.5". It is the hypothesis we test.
+
+**(ii) A statistic:** any function of the sample values that does not contain unknown parameters, for example the sample mean x-bar. It is a random variable with its own distribution.
+
+**(iii) Standard error:** the standard deviation of the sampling distribution of a statistic. For the sample mean, SE = sigma/sqrt(n), or s/sqrt(n) when sigma is unknown. It measures how much a statistic varies from sample to sample.
+
+**(iv) Level of significance:** the probability, fixed in advance, of rejecting a true null hypothesis. Written as alpha, usually 0.05 or 0.01. It fixes the critical region.
+
+**(v) Test of significance:** a rule based on sample data that decides whether to accept or reject a hypothesis, by comparing the computed test statistic with a critical value at a chosen level.
+
+## 14. Dec 2024 Q.5 b: coin tossed 400 times, 216 heads
+
+p-hat = 216/400 = 0.54, SE = sqrt(0.25/400) = 0.025, z = (0.54 - 0.5)/0.025 = **1.60**.
+
+1.60 < 1.96, so we **accept H0**: the coin may be regarded as unbiased at 5 percent.
+
+## 15. Dec 2024 Q.5 c: physical defect in two cities
+
+City A: 20 percent of 900. City B: 18.5 percent of 1600. At 5 percent.
+
+p1 = 0.20, p2 = 0.185. Pooled p = (180 + 296)/2500 = 476/2500 = 0.1904.
+SE = sqrt[0.1904 x 0.8096 x (1/900 + 1/1600)] = sqrt(0.15415 x 0.0017361) = 0.01636.
+z = (0.20 - 0.185)/0.01636 = **0.917**.
+
+0.917 < 1.96, so the difference is **not significant** at 5 percent.
+
+## 16. Dec 2024 Q.6 a: four more definitions
+
+**Type I error:** rejecting H0 when it is actually true. Its probability is alpha, the level of significance. Also called the producer's risk.
+
+**Type II error:** accepting H0 when it is actually false. Its probability is beta. Also called the consumer's risk.
+
+**Statistical hypothesis:** an assumption or statement about the parameters of a population distribution, for example mu = 50, which we test using sample data.
+
+**Critical region:** the set of values of the test statistic for which H0 is rejected. Its boundary is the critical value, and its area is alpha.
+
+**Alternative hypothesis (H1):** the statement that contradicts H0, for example mu not equal to 50. It may be one tailed or two tailed.
+
+## 17. Dec 2024 Q.6 b: is 51 marks a random sample from a population with mean 50?
+
+n = 100, x-bar = 51, s = 6, mu = 50.
+SE = 6/10 = 0.6, z = (51 - 50)/0.6 = **1.667**.
+
+1.667 < 1.96, so we **accept H0**: the sample could well have come from a population with mean 50.
+
+## 18. Dec 2024 Q.6 c: engine defects in two types of aircraft
+
+5 in 100 against 7 in 200. At 0.05.
+
+p1 = 0.05, p2 = 0.035. Pooled p = 12/300 = 0.04.
+SE = sqrt[0.04 x 0.96 x (1/100 + 1/200)] = sqrt(0.0384 x 0.015) = 0.024.
+z = (0.05 - 0.035)/0.024 = **0.625**.
+
+0.625 < 1.96, so there is **no significant difference** between the two aircraft types.
+
+Note: June 2024 Q.5 a of this paper asks only for "error", which the scan renders incompletely. It is the standard "define Type I and Type II errors" question, answered in section 16 above.

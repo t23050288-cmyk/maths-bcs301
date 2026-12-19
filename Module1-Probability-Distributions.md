@@ -233,3 +233,123 @@ Integral from 1 to 2 of (1/18) x^2 dx = (1/18)[x^3/3] from 1 to 2 = (1/54)(8 - 1
 - Poisson is the limiting case of binomial when n is large and p is small.
 - Exponential has mean = standard deviation (both equal mu). That is a common one-mark question.
 - Normal curve is symmetric, so P(X < mu) = P(X > mu) = 0.5.
+
+---
+
+# Module 1 questions from the two scanned papers (June/July 2024 and Dec 2024)
+
+These papers are scans, so their text was recovered by OCR. Every number below was recomputed independently.
+
+## 1.13 June 2024 Q.1 a: mean and variance of the Poisson distribution
+
+**Statement.** If X is Poisson with parameter m, show that mean = variance = m.
+
+**Proof.** P(x) = e^-m m^x / x! for x = 0, 1, 2, ...
+
+Mean: E(X) = sum x P(x) = sum from x=1 of x e^-m m^x / x!. Since x/x! = 1/(x-1)!,
+E(X) = m e^-m sum from x=1 of m^(x-1)/(x-1)! = m e^-m . e^m = **m**.
+
+Second moment: E(X^2) = E[X(X-1)] + E(X). Now
+E[X(X-1)] = sum from x=2 of x(x-1) e^-m m^x/x! = m^2 e^-m sum from x=2 of m^(x-2)/(x-2)! = m^2.
+So E(X^2) = m^2 + m, and **Variance = E(X^2) - [E(X)]^2 = m^2 + m - m^2 = m**.
+
+**Conclusion:** mean = variance = m. (This is the property examiners look for.)
+
+## 1.14 June 2024 Q.1 b: 800 families with 4 children
+
+Binomial with n = 4, p = P(boy) = 1/2, q = 1/2, and total families N = 800.
+
+**(i) 2 boys and 2 girls:** P = C(4,2)(1/2)^4 = 6/16 = 0.375, so 0.375 x 800 = **300 families**.
+
+**(ii) At least one boy:** P = 1 - P(no boy) = 1 - (1/2)^4 = 15/16 = 0.9375, so **750 families**.
+
+**(iii) At most 2 girls** (that is, at least 2 boys): P = [C(4,2)+C(4,3)+C(4,4)]/16 = 11/16 = 0.6875, so **550 families**.
+
+## 1.15 June 2024 Q.1 c: telephone conversation, exponential with mean 5 minutes
+
+For the exponential distribution with mean 5, lambda = 1/5, and P(X > x) = e^(-x/5).
+
+**P(5 < X < 10)** = e^(-5/5) - e^(-10/5) = e^-1 - e^-2 = 0.3679 - 0.1353 = **0.2325**.
+
+(The same question in Dec 2024 Q.1 c asks for less than 10, more than 10 and between 10 and 12:
+P(X < 10) = 1 - e^-2 = **0.8647**, P(X > 10) = e^-2 = **0.1353**, P(10 < X < 12) = e^-2 - e^(-12/5) = **0.0446**.)
+
+## 1.16 June 2024 Q.2 a: find k, variance and P(x <= 2)
+
+The distribution is X = -2, -1, 0, 1, 2, 3 with P = 0.1, k, 0.2, 2k, 0.3, k.
+
+**Step 1, find k:** sum of probabilities = 1, so 0.1 + k + 0.2 + 2k + 0.3 + k = 1, that is 0.6 + 4k = 1, so **k = 0.1**.
+
+The distribution is then 0.1, 0.1, 0.2, 0.2, 0.3, 0.1.
+
+**Step 2, mean:** E(X) = (-2)(0.1) + (-1)(0.1) + 0(0.2) + 1(0.2) + 2(0.3) + 3(0.1) = -0.2 - 0.1 + 0 + 0.2 + 0.6 + 0.3 = **0.8**.
+
+**Step 3, second moment:** E(X^2) = 4(0.1) + 1(0.1) + 0 + 1(0.2) + 4(0.3) + 9(0.1) = 0.4 + 0.1 + 0 + 0.2 + 1.2 + 0.9 = **2.8**.
+
+**Step 4, variance:** Var(X) = 2.8 - (0.8)^2 = 2.8 - 0.64 = **2.16**.
+
+**Step 5, P(x <= 2):** = 1 - P(3) = 1 - 0.1 = **0.9**.
+
+## 1.17 June 2024 Q.2 b: accidents, Poisson with mean 3, 1000 drivers
+
+lambda = 3.
+
+**(i) More than 3 accidents:** P(X > 3) = 1 - P(0) - P(1) - P(2) - P(3) = 1 - e^-3(1 + 3 + 4.5 + 4.5) = 1 - 0.0498(13) = 1 - 0.6472 = 0.3528.
+So about 0.3528 x 1000 = **353 drivers**.
+
+**(ii) At most 2 accidents:** P(X <= 2) = e^-3(1 + 3 + 4.5) = 0.0498(8.5) = 0.4232, so about **423 drivers**.
+
+## 1.18 Normal distribution problems from both scanned papers (June 2024 Q.2 c, Dec 2024 Q.2 c)
+
+Marks of 1000 students, mean mu = 70, standard deviation sigma = 5, and Phi(1) = 0.3413.
+
+**z = (x - mu)/sigma.**
+
+**(i) Less than 65:** z = (65 - 70)/5 = -1, so P = 0.5 - Phi(1) = 0.5 - 0.3413 = 0.1587, that is **159 students**.
+
+**(ii) More than 75:** z = +1, so P = 0.5 - 0.3413 = 0.1587, that is **159 students**.
+
+**(iii) Between 65 and 75:** z between -1 and +1, so P = 2(0.3413) = 0.6826, that is **683 students**.
+
+## 1.19 Dec 2024 Q.1 a: find k and three probabilities
+
+The distribution is X = 0, 1, 2, 3, 4, 5, 6, 7 with P = 0, k, 2k, 2k, 3k, k^2, 2k^2, **2k^2 + k**.
+Note this paper's last term is 2k^2 + k, while Dec 2023 prints 7k^2 + k. Use what your paper shows.
+
+**Step 1, find k.** Adding: k + 2k + 2k + 3k + k = 9k from the linear terms, and k^2 + 2k^2 + 2k^2 = 5k^2 from the squared terms. So
+9k + 5k^2 = 1, that is **5k^2 + 9k - 1 = 0**.
+
+Solving, k = [-9 + sqrt(81 + 20)]/10 = (-9 + 10.0499)/10, so **k = 0.1050** (positive root only).
+
+**Step 2, the distribution:** 0, 0.1050, 0.2100, 0.2100, 0.3150, 0.0110, 0.0220, 0.1270. The sum is 1, which checks.
+
+**P(x < 6)** = 1 - P(6) - P(7) = 1 - 0.0220 - 0.1270 = **0.8509**.
+
+**P(3 < x <= 6)** = P(4) + P(5) + P(6) = 0.3150 + 0.0110 + 0.0220 = **0.3480**.
+
+**P(x >= 6)** = P(6) + P(7) = 0.0220 + 0.1270 = **0.1491**.
+
+**Caution:** the Dec 2023 paper of the same question prints 7k^2 + k. There the sum is 10k^2 + 9k = 1, which gives the clean **k = 0.1** and P(x >= 6) = 0.19. Both are correct for their own paper, so read the printed term carefully before solving.
+
+## 1.20 Dec 2024 Q.2 a: continuous density f(x) = Kx^2 on -3 < x < 3
+
+**Step 1, find K.** Total probability is 1:
+integral from -3 to 3 of Kx^2 dx = K[x^3/3] from -3 to 3 = K(9 + 9) = 18K = 1, so **K = 1/18**.
+
+**Step 2, write the CDF.** F(x) = integral from -3 to x of t^2/18 dt = (x^3 + 27)/54.
+
+**(i) P(x < 2)** = (8 + 27)/54 = 35/54 = **0.6481**.
+
+**(ii) P(x > 1)** = 1 - P(x < 1) = 1 - (1 + 27)/54 = 1 - 28/54 = 26/54 = **0.4815**.
+
+**(iii) P(1 <= x <= 2)** = (8 - 1)/54 = 7/54 = **0.1296**.
+
+## 1.21 Dec 2024 Q.2 b: coin tossed 4 times
+
+Binomial with n = 4, p = q = 1/2, and 2^4 = 16 equally likely outcomes.
+
+**(i) Exactly one head:** C(4,1)/16 = 4/16 = **0.25**.
+
+**(ii) At least three heads:** [C(4,3) + C(4,4)]/16 = 5/16 = **0.3125**.
+
+**(iii) Less than two heads:** [C(4,0) + C(4,1)]/16 = 5/16 = **0.3125**.

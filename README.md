@@ -47,3 +47,19 @@ The two scanned papers are being read from the page images; their questions are 
 3. **Step by step working**, one line per step.
 4. **Answer** to four decimals, with a check line.
 5. **Memory line** at the end, so the method can be recalled in the exam hall.
+
+## Scanned papers now included
+
+The June/July 2024 and Dec 2024 papers are scans with no text layer. Their questions were recovered by OCR and folded into the matching module files, so all seven BCS301 papers are now covered:
+
+| Paper | Status |
+|---|---|
+| Dec 2023 / Jan 2024 | typed, fully covered |
+| June/July 2024 | scanned, OCR, covered |
+| Dec 2024 / Jan 2025 | scanned, OCR, covered |
+| June/July 2025 | typed, fully covered |
+| June/July 2025 makeup | typed, fully covered |
+| Dec 2025 / Jan 2026 | typed, fully covered |
+| Model question paper | typed, fully covered |
+
+Two questions could not be completed from the scan: June 2024 Q.10 b, where the anesthesia contingency table is not legible at any zoom level, so the full chi square method is given without the cell counts. Everything else carries recomputed numbers.

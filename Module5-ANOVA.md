@@ -265,3 +265,180 @@ SSC = (6400 + 5776 + 6241 + 5329)/4 - 5929 = 23746/4 - 5929 = 5936.5 - 5929 = **
 - Latin square: SST = SSR + SSC + SSTreat + SSE, with error df (r-1)(c-1) - (k-1).
 - Always finish with the comparison line: calculated F against table F, then the verdict in words.
 - A result can be significant for rows but not for columns, and that is a full marks answer if you say what it means.
+
+---
+
+# Module 5 questions from the two scanned papers
+
+## 8. June 2024 Q.9 a: one way ANOVA on wheat production
+
+A: 14, 16, 18 (3 plots). B: 14, 13, 15, 22 (4 plots). C: 18, 16, 19, 19, 22 (5 plots). Total 12 plots.
+
+Grand total = 48 + 64 + 94 = 206, so the grand mean = 206/12 = 17.1667.
+
+Sum of squares between groups:
+SSC = 3(16 - 17.1667)^2 + 4(16 - 17.1667)^2 + 5(18.8 - 17.1667)^2
+= 3(1.3611) + 4(1.3611) + 5(2.6678) = 4.0833 + 5.4444 + 13.3389 = **22.8667** with df = 2.
+
+Sum of squares within groups: SSE = **76.8000** with df = 12 - 3 = 9.
+
+| Source | SS | df | MS | F |
+|---|---|---|---|---|
+| Between varieties | 22.8667 | 2 | 11.4333 | **1.3398** |
+| Error | 76.8000 | 9 | 8.5333 | |
+| Total | 99.6667 | 11 | | |
+
+Table value F(2, 9) at 5 percent = 4.26. Since 1.3398 < 4.26, we **accept H0**: there is **no significant difference** in production between the three varieties.
+
+## 9. June 2024 Q.10 a: two way ANOVA, doctors and treatments
+
+| Doctor \ Treatment | T1 | T2 | T3 | T4 |
+|---|---|---|---|---|
+| D1 | 10 | 14 | 19 | 20 |
+| D2 | 11 | 15 | 17 | 21 |
+| D3 | 9 | 12 | 16 | 19 |
+| D4 | 8 | 13 | 17 | 20 |
+
+Grand total = 241, N = 16, grand mean = 15.0625.
+
+| Source | SS | df | MS | F |
+|---|---|---|---|---|
+| Doctors (rows) | 11.1875 | 3 | 3.7292 | **6.0337** |
+| Treatments (columns) | 250.1875 | 3 | 83.3958 | **134.9326** |
+| Error | 5.5625 | 9 | 0.6181 | |
+| Total | 266.9375 | 15 | | |
+
+Table value F(3, 9) at 5 percent = 3.86.
+
+**Conclusion:** F for doctors = 6.03 > 3.86, so the doctors **differ significantly**. F for treatments = 134.93 which is far above 3.86, so the treatments **differ very significantly** in the days taken to recover. In practice the treatment is the dominant effect.
+
+## 10. June 2024 Q.9 b: Latin square, four varieties of wheat
+
+The layout is
+```
+C 25   B 23   A 20   D 20
+A 19   D 19   C 21   B 18
+B 19   A 14   D 17   C 20
+D 17   C 20   B 21   A 15
+```
+Treatment totals: A = 68, B = 81, C = 86, D = 73. Grand total = 308, grand mean = 19.25.
+
+| Source | SS | df | MS | F |
+|---|---|---|---|---|
+| Rows | 46.5000 | 3 | 15.5000 | **8.8571** |
+| Columns | 7.5000 | 3 | 2.5000 | **1.4286** |
+| Treatments | 48.5000 | 3 | 16.1667 | **9.2381** |
+| Error | 10.5000 | 6 | 1.7500 | |
+| Total | 113.0000 | 15 | | |
+
+F(3, 6) at 5 percent = 4.76.
+
+**Conclusion:** treatments differ significantly (9.24 > 4.76), so the **varieties of wheat differ** in yield. Rows also differ significantly (8.86 > 4.76), meaning the plots differ in fertility, which is exactly why the Latin square was used. Columns do not differ significantly (1.43 < 4.76).
+
+## 11. June 2024 Q.10 b: anesthesia and length of hospital stay
+
+This question gives a frequency distribution per group and asks for a chi square test of independence at 1 percent. The method, which is what carries the marks:
+
+**Step 1, form the contingency table** with the length of stay categories as rows and the four groups A, B, C, D as columns, entering the number of patients in each cell. Add row totals and column totals, and let N be the grand total.
+
+**Step 2, expected frequency** for each cell = (row total x column total)/N.
+
+**Step 3, compute** chi-square = sum (O - E)^2/E over all cells.
+
+**Step 4, degrees of freedom** = (r - 1)(c - 1), where r is the number of stay categories and c = 4 groups.
+
+**Step 5, compare** with the table value at 1 percent and conclude: if chi-square exceeds the table value, anesthesia type has a significant effect on the length of stay; otherwise it does not.
+
+**Note on this scan:** the table in the scanned June 2024 paper is not fully legible at any zoom level, so the cell counts cannot be read reliably. The steps above are complete and correct, but enter the counts from your printed paper before computing, and do not copy numbers from anyone else's solution.
+
+## 12. Dec 2024 Q.9 a: one way ANOVA on three wheat varieties
+
+A: 8, 4, 6, 7. B: 7, 6, 5, 3. C: 2, 5, 4, 4. Four plots each, N = 12.
+
+Group totals: A = 25, B = 21, C = 15. Grand total = 61, grand mean = 5.0833.
+
+SSC = 4(6.25 - 5.0833)^2 + 4(5.25 - 5.0833)^2 + 4(3.75 - 5.0833)^2
+= 4(1.3611) + 4(0.0278) + 4(1.7778) = 5.4444 + 0.1111 + 7.1111 = **12.6667** with df = 2.
+
+SSE = **22.2500** with df = 9.
+
+| Source | SS | df | MS | F |
+|---|---|---|---|---|
+| Between varieties | 12.6667 | 2 | 6.3333 | **2.5618** |
+| Error | 22.2500 | 9 | 2.4722 | |
+| Total | 34.9167 | 11 | | |
+
+F(2, 9) at 5 percent = 4.26. Since 2.5618 < 4.26, we **accept H0**: the yields of the three varieties **do not differ significantly**.
+
+## 13. Dec 2024 Q.9 b: Latin square with five fertilizers
+
+```
+A16  B10  C11  D9   E9
+E10  C9   A14  B12  D11
+B15  D8   E8   C10  A18
+D12  E6   B13  A13  C12
+C13  A11  D10  E7   B14
+```
+Treatment totals: A = 72, B = 64, C = 55, D = 50, E = 40. Grand total = 281, grand mean = 11.24.
+
+| Source | SS | df | MS | F |
+|---|---|---|---|---|
+| Rows | 2.1600 | 4 | 0.5400 | **1.2273** |
+| Columns | 66.5600 | 4 | 16.6400 | **37.8182** |
+| Treatments (fertilizers) | 122.5600 | 4 | 30.6400 | **69.6364** |
+| Error | 5.2800 | 12 | 0.4400 | |
+| Total | 196.5600 | 24 | | |
+
+F(4, 12) at 5 percent = 3.26.
+
+**Conclusion:** the fertilizers differ **very significantly** (69.64 is far above 3.26), so the choice of fertilizer matters. Columns also differ significantly (37.82), which shows the plots were not of equal fertility. Rows do not differ significantly (1.23 < 3.26).
+
+## 14. Dec 2024 Q.10 a: two way ANOVA with coding (subtract 40)
+
+Original data (treatments A, B, C, D against plots P, Q, R):
+P: 45, 40, 38, 37. Q: 43, 41, 45, 38. R: 39, 39, 41, 41.
+
+Coding by subtracting 40 gives
+P: 5, 0, -2, -3. Q: 3, 1, 5, -2. R: -1, -1, 1, 1.
+
+Coded grand mean = 7/12 = 0.5833.
+
+| Source | SS | df | MS | F |
+|---|---|---|---|---|
+| Plots (rows) | 8.1667 | 2 | 4.0833 | **0.5345** |
+| Treatments (columns) | 22.9167 | 3 | 7.6389 | **1.0000** |
+| Error | 45.8333 | 6 | 7.6389 | |
+| Total | 76.9167 | 11 | | |
+
+Table values: F(2, 6) = 5.14 for plots and F(3, 6) = 4.76 for treatments.
+
+**Conclusion:** plots give 0.5345 < 5.14 and treatments give 1.0000 < 4.76, so **neither the plots nor the treatments differ significantly**. State that the coding does not change F, which is the point of the question.
+
+## 15. Dec 2024 Q.10 b: brands of a powder (one way ANOVA with coding)
+
+The 3 x 4 table of 120 sales, with brands I, II, III against groups A, B, C, D:
+
+| Brand | A | B | C | D | Total |
+|---|---|---|---|---|---|
+| I | 0 | 4 | 8 | 15 | 27 |
+| II | 5 | 8 | 13 | 6 | 32 |
+| III | 18 | 19 | 11 | 13 | 61 |
+| Total | 23 | 31 | 32 | 34 | 120 |
+
+The totals confirm the paper's figure of 120 sales.
+
+Taking the three brands as the groups, with four observations each:
+
+Grand mean = 120/12 = 10.
+SSC = 4(6.75 - 10)^2 + 4(8 - 10)^2 + 4(15.25 - 10)^2 = 4(10.5625) + 4(4) + 4(27.5625) = 42.25 + 16 + 110.25 = **168.5000** with df = 2.
+SSE = **205.5000** with df = 9.
+
+| Source | SS | df | MS | F |
+|---|---|---|---|---|
+| Between brands | 168.5000 | 2 | 84.2500 | **3.6898** |
+| Error | 205.5000 | 9 | 22.8333 | |
+| Total | 374.0000 | 11 | | |
+
+F(2, 9) at 5 percent = 4.26. Since 3.6898 < 4.26, we **accept H0**: there is **no significant difference in brand preference** at the 5 percent level.
+
+The coding by 10 changes nothing in F, as expected: coded groups are (-10, -6, -2, 5), (-5, -2, 3, -4) and (8, 9, 1, 3), and F comes out as 3.6898 again.
